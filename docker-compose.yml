@@ -1,0 +1,16 @@
+services:
+  crowdsec-firewall-bouncer:
+    image: ghcr.io/yourusername/cs-firewall-bouncer-armv7:latest
+    container_name: crowdsec-firewall-bouncer
+    restart: unless-stopped
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      - API_URL=http://127.0.0.1:8080
+      - API_KEY=${CROWDSEC_API_KEY}
+    volumes:
+      - ./config/crowdsec-firewall-bouncer.yaml:/etc/crowdsec/bouncers/crowdsec-firewall-bouncer.yaml:ro
