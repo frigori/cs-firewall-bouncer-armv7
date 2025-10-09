@@ -1,10 +1,11 @@
 # CrowdSec Firewall Bouncer for ARM
 
 [![Build Status](https://github.com/frigori/cs-firewall-bouncer-armv7/actions/workflows/build-and-publish.yml/badge.svg)](https://github.com/frigori/cs-firewall-bouncer-armv7/actions)
-[![Docker Pulls](https://img.shields.io/docker/pulls/frigori/cs-firewall-bouncer-armv7)](https://github.com/frigori/cs-firewall-bouncer-armv7/pkgs/container/cs-firewall-bouncer-armv7)
+[![GitHub Container Registry](https://img.shields.io/badge/ghcr.io-frigori%2Fcs--firewall--bouncer--armv7-blue)](https://github.com/frigori/cs-firewall-bouncer-armv7/pkgs/container/cs-firewall-bouncer-armv7)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 Docker image of [CrowdSec firewall bouncer](https://github.com/crowdsecurity/cs-firewall-bouncer) with multi-architecture support, specifically built for ARM devices like Raspberry Pi.
+
 
 ## 🎯 Features
 
