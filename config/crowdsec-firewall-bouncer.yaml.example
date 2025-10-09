@@ -1,0 +1,59 @@
+# CrowdSec Firewall Bouncer Configuration
+
+# Firewall backend mode: iptables, nftables, ipfw, pf
+mode: iptables
+
+# CrowdSec Local API URL
+api_url: http://127.0.0.1:8080
+
+# API key for bouncer authentication (generate with: cscli bouncers add firewall-bouncer)
+api_key: ${API_KEY}
+
+# Disable IPv6 support
+disable_ipv6: false
+
+# How long to wait before checking for new/expired decisions (default: 10s)
+update_frequency: 10s
+
+# Logging
+log_mode: file
+log_dir: /var/log/
+log_level: info
+log_compression: true
+log_max_size: 40
+log_max_backups: 3
+log_max_age: 30
+
+# Prometheus metrics
+prometheus:
+  enabled: true
+  listen_addr: 127.0.0.1
+  listen_port: 60601
+
+# Firewall specific configuration
+deny_action: DROP  # DROP or REJECT
+deny_log: true
+deny_log_prefix: "crowdsec drop: "
+
+# Only for iptables mode
+iptables_chains:
+  - INPUT
+  - DOCKER-USER  # Required to block Docker container traffic
+
+# Only for nftables mode (if using nftables instead of iptables)
+#nftables:
+#  ipv4:
+#    enabled: true
+#    table: crowdsec
+#    chain: crowdsec-chain
+#  ipv6:
+#    enabled: true
+#    table: crowdsec6
+#    chain: crowdsec6-chain
+
+# Blacklists configuration
+blacklists_ipv4: crowdsec-blacklists
+blacklists_ipv6: crowdsec6-blacklists
+
+# PID file location
+piddir: /var/run/
